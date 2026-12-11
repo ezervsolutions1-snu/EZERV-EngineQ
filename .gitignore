@@ -1,0 +1,18 @@
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Generated predictive model binaries
+*.joblib
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db

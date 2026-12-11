@@ -1,0 +1,17 @@
+design_run_id,sampling_interval_min,transmission_interval_min,model_complexity,compression,processing_location,network_condition,execution_order
+1,1,1,lightweight,off,edge,moderate,15
+2,1,1,lightweight,strong,edge,moderate,9
+3,1,1,heavy,off,edge,moderate,10
+4,1,1,heavy,strong,edge,moderate,16
+5,1,15,lightweight,off,edge,moderate,13
+6,1,15,lightweight,strong,edge,moderate,3
+7,1,15,heavy,off,edge,moderate,4
+8,1,15,heavy,strong,edge,moderate,1
+9,15,1,lightweight,off,edge,moderate,8
+10,15,1,lightweight,strong,edge,moderate,2
+11,15,1,heavy,off,edge,moderate,6
+12,15,1,heavy,strong,edge,moderate,14
+13,15,15,lightweight,off,edge,moderate,7
+14,15,15,lightweight,strong,edge,moderate,11
+15,15,15,heavy,off,edge,moderate,5
+16,15,15,heavy,strong,edge,moderate,12

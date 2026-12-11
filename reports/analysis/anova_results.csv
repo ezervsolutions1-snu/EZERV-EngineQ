@@ -1,0 +1,36 @@
+response,term,sum_sq,df,F,p_value,status
+decision_quality,C(sampling_interval_min),0.24654211512499727,1.0,9495.278990354478,1.2310093257254952e-75,Calculated
+decision_quality,C(transmission_interval_min),0.10780258612499907,1.0,4151.889548848918,2.2298497068204214e-63,Calculated
+decision_quality,C(model_complexity),0.018267990124999703,1.0,703.5701090743398,6.413505137066515e-38,Calculated
+decision_quality,C(compression),0.001469755125000054,1.0,56.605886391066505,1.483529772384322e-10,Calculated
+decision_quality,C(sampling_interval_min):C(transmission_interval_min),5.281249999986923e-07,1.0,0.020340111928649932,0.8870069227533626,Calculated
+decision_quality,C(sampling_interval_min):C(model_complexity),3.612500000028458e-08,1.0,0.0013913117982108148,0.9703532791586942,Calculated
+decision_quality,C(sampling_interval_min):C(compression),5.2975124999996946e-05,1.0,2.0402745030756493,0.15769308834259627,Calculated
+decision_quality,C(transmission_interval_min):C(model_complexity),0.00015933012500001387,1.0,6.136411978440883,0.01569635650750469,Calculated
+decision_quality,C(transmission_interval_min):C(compression),1.0125000000026491e-08,1.0,0.00038995244171101417,0.9843020199114857,Calculated
+decision_quality,C(model_complexity):C(compression),4.6056125000012905e-05,1.0,1.7737973727857506,0.18729563505991428,Calculated
+decision_quality,Residual,0.0017915646250000012,69.0,,,Calculated
+decision_latency_ms,C(sampling_interval_min),0.9223512478791243,1.0,0.24812632817549846,0.6199815109271846,Calculated
+decision_latency_ms,C(transmission_interval_min),3527998240200.2095,1.0,949084474231.903,0.0,Calculated
+decision_latency_ms,C(model_complexity),9386.361280970677,1.0,2525.072053549324,4.411056302459097e-56,Calculated
+decision_latency_ms,C(compression),0.05460125005762612,1.0,0.014688555712092974,0.9038877661651745,Calculated
+decision_latency_ms,C(sampling_interval_min):C(transmission_interval_min),3.490301249349993,1.0,0.9389434179429486,0.3359341045215232,Calculated
+decision_latency_ms,C(sampling_interval_min):C(model_complexity),1.0237812506068928,1.0,0.27541252115408726,0.6014060305940004,Calculated
+decision_latency_ms,C(sampling_interval_min):C(compression),2.8463512504270474,1.0,0.7657112039368735,0.3845829457863879,Calculated
+decision_latency_ms,C(transmission_interval_min):C(model_complexity),0.03003124999391001,1.0,0.008078856952428484,0.9286410176670756,Calculated
+decision_latency_ms,C(transmission_interval_min):C(compression),0.826211249929962,1.0,0.22226322587387742,0.6388081554190743,Calculated
+decision_latency_ms,C(model_complexity):C(compression),3.557461249163365,1.0,0.9570104658189904,0.3313587778652516,Calculated
+decision_latency_ms,Residual,256.4912662498506,69.0,,,Calculated
+energy_proxy_units,ANOVA not reported,,,,,Residual variation is effectively zero. Inferential ANOVA is not meaningful.
+bandwidth_kb_per_day,ANOVA not reported,,,,,Residual variation is effectively zero. Inferential ANOVA is not meaningful.
+reliability,C(sampling_interval_min),0.00015207612499993663,1.0,1.1164627893903987,0.29436685930151724,Calculated
+reliability,C(transmission_interval_min),4.186124999996366e-06,1.0,0.03073232431609349,0.8613523360427229,Calculated
+reliability,C(model_complexity),5.8996125000023985e-05,1.0,0.43311846800922144,0.5126525652690453,Calculated
+reliability,C(compression),6.937812499999275e-05,1.0,0.5093376423169642,0.47783284890323097,Calculated
+reliability,C(sampling_interval_min):C(transmission_interval_min),0.00024395112499996837,1.0,1.7909606356191938,0.18520259165395292,Calculated
+reliability,C(sampling_interval_min):C(model_complexity),0.00015989512499997265,1.0,1.1738657679992197,0.2823798766437134,Calculated
+reliability,C(sampling_interval_min):C(compression),0.00024465012500001024,1.0,1.7960923253557057,0.18458216922425455,Calculated
+reliability,C(transmission_interval_min):C(model_complexity),0.00011931612500000775,1.0,0.8759561287928507,0.3525758492749725,Calculated
+reliability,C(transmission_interval_min):C(compression),1.1281250000001136e-06,1.0,0.008282099404371957,0.927751472326862,Calculated
+reliability,C(model_complexity):C(compression),0.00013390312499997185,1.0,0.9830461977225031,0.32491219060252663,Calculated
+reliability,Residual,0.009398658624999999,69.0,,,Calculated

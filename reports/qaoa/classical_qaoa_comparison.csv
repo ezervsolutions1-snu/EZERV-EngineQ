@@ -1,0 +1,2 @@
+classical_best_run_id,classical_best_cost,qaoa_best_feasible_run_id,qaoa_best_feasible_cost,qaoa_probability,cost_gap
+11,0.39082770847506065,12,0.39893437011045474,0.00048828125,0.008106661635394086

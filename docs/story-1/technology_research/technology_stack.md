@@ -1,468 +1,631 @@
-# Story 1: Technology Stack Research and Feasibility
+# EZERV EngineQ – Technology Stack Research and Feasibility
 
 ## 1. Objective
 
-This document evaluates the technologies required to develop EZERV EngineQ, a modular platform for designing, simulating, analysing and optimizing IoT and Edge AI systems.
+This document evaluates the technologies required to develop EZERV EngineQ, an engineering intelligence platform for designing, simulating, evaluating and optimizing IoT and Edge AI system configurations.
 
-The technology choices are evaluated based on:
+The technology stack is selected based on the following requirements:
 
-- Compatibility with the proposed smart-irrigation demonstration.
-- Ease of development and integration.
-- Open-source availability and cost.
-- Ability to run on a normal laptop.
-- Support for future expansion.
-- Suitability for classical and quantum-assisted optimization.
+- Ability to run the initial prototype on a conventional laptop.
+- Support for experimental design and simulation.
+- Statistical analysis of experimental results.
+- Predictive modelling using machine learning.
+- Classical and quantum optimization.
+- Future integration with IoT devices and external datasets.
+- Modular development and maintainability.
 
-The initial implementation should prioritize a working, reproducible software prototype rather than introducing complex infrastructure prematurely.
+The initial implementation prioritizes Python-based open-source technologies to reduce development complexity and infrastructure requirements.
 
-## 2. Proposed Technology Stack
+---
 
-| Layer | Proposed technology | Purpose |
-|---|---|---|
-| Programming language | Python | Main development language |
-| User interface | Streamlit | Dashboard and user interaction |
-| API layer | FastAPI (optional) | Expose backend functionality through APIs |
-| Numerical computation | NumPy | Mathematical and array operations |
-| Data processing | Pandas | Organizing and analysing experimental data |
-| Experimental design | PyDOE | Generating Design of Experiments (DoE) plans |
-| Statistical analysis | SciPy, Statsmodels | Statistical analysis and response modelling |
-| Machine learning | Scikit-learn | Predicting system responses |
-| Classical optimization | SciPy Optimize | Finding suitable system configurations |
-| Quantum experimentation | Qiskit | Constructing quantum circuits and optimization experiments |
-| Quantum simulation | Qiskit Aer | Simulating quantum circuits locally |
-| Database | SQLite | Storing experiments and results |
-| Visualization | Plotly, Matplotlib | Interactive and static graphs |
-| IoT communication | MQTT, Mosquitto (future integration) | Communication between simulated or physical devices |
-| Device platform | Simulated devices initially; ESP32 later | Representing IoT sensor and device behaviour |
-
-## 3. Programming Language
+## 2. Programming Language
 
 ### Python
 
-**What it is:** Python is a general-purpose programming language widely used in scientific computing, data analysis, machine learning and automation.
+Python is selected as the primary programming language for EngineQ.
 
-**Why it is suitable for EngineQ:**
+**Reasons for selection:**
 
-- Most of the proposed scientific and optimization libraries are available in Python.
-- It supports data processing, simulations, statistical analysis and machine learning.
-- It integrates with Qiskit for quantum circuit development.
-- It allows the team to develop the initial platform without maintaining multiple programming languages.
+- Extensive libraries for numerical computation and data analysis.
+- Strong support for machine learning and optimization.
+- Availability of quantum computing frameworks such as Qiskit.
+- Compatibility with IoT communication libraries.
+- Easy integration with visualization and dashboard frameworks.
+- Suitable for rapid prototyping and experimentation.
 
-**Decision:** Use Python as the primary backend and simulation language.
+Python is used across the current Story 3 implementation for experiment generation, simulation, statistical analysis, predictive modelling and optimization.
 
-## 4. User Interface and Backend Frameworks
+---
 
-### 4.1 Streamlit
+## 3. Application and Dashboard Framework
 
-**What it is:** Streamlit is a Python framework for building interactive web applications, particularly data applications and dashboards.
+### 3.1 Streamlit
 
-**How EngineQ can use it:**
+Streamlit is proposed as the primary dashboard framework.
 
-A user should be able to:
-- Select a system or use case.
-- Configure sensor sampling and transmission intervals.
-- Select device, edge or cloud processing.
-- Configure model complexity and compression.
-- Generate experimental runs.
-- View simulation results and performance graphs.
-- Compare classical and quantum-assisted optimization experiments.
+It allows Python applications to be converted into interactive web-based interfaces without requiring a separate frontend development stack.
 
-**Advantages:**
-- The application can be written primarily in Python.
-- It provides interactive widgets and data visualization integration.
-- It is suitable for quickly developing a research prototype.
-- It avoids the need to build a separate frontend initially.
+**Potential responsibilities:**
 
-**Limitation:** Streamlit is suitable for the initial dashboard, but a highly customized multi-user product may eventually require a separate frontend.
-
-**Decision:** Use Streamlit for the MVP.
-
-### 4.2 FastAPI
-
-**What it is:** FastAPI is a Python framework used to create web APIs. An API allows different software components to communicate through defined requests and responses.
-
-**How EngineQ can use it:**
-
-For example, the dashboard could send an experiment configuration to the backend. The backend could run the simulation and return the results.
+- Accepting experimental parameters.
+- Displaying generated experiment configurations.
+- Running simulation workflows.
+- Presenting statistical analysis.
+- Displaying predictive model performance.
+- Comparing optimization results.
+- Visualizing performance trade-offs.
 
 **Advantages:**
-- Supports structured request and response formats.
-- Provides automatic API documentation.
-- Supports asynchronous operations and background tasks.
-- Can be used to expose simulation and optimization modules independently.
 
-**Limitation:** A separate API layer introduces additional setup and integration work.
+- Simple Python-based development.
+- Minimal frontend complexity.
+- Suitable for data-oriented applications.
+- Can run locally on a conventional laptop.
 
-**Decision:** Keep FastAPI optional in the first MVP. Streamlit can directly call Python modules initially. Introduce FastAPI when independent clients, external integrations or a separate backend service become necessary.
+**Status:** Planned. The current Story 3 scripts are not yet integrated into a Streamlit dashboard.
 
-## 5. Numerical Computation and Data Processing
+### 3.2 FastAPI
 
-### 5.1 NumPy
+FastAPI is a Python framework for developing HTTP APIs.
 
-**What it is:** NumPy is a Python library for numerical computing. It provides arrays and mathematical operations.
+It may be useful if EngineQ eventually needs to expose its simulation or optimization functionality to external applications.
 
-**Example in EngineQ:**
+Potential applications:
 
-If a simulation generates soil moisture values across multiple time intervals, NumPy can be used to calculate averages, differences and other numerical quantities.
+- Receiving experiment configurations.
+- Triggering simulation jobs.
+- Returning optimization results.
+- Integrating with external IoT platforms.
 
-**Decision:** Use NumPy as the foundation for numerical operations and simulation calculations.
+**Status:** Optional future extension. A separate API layer is not necessary for the initial local MVP.
 
-### 5.2 Pandas
+---
 
-**What it is:** Pandas is a Python library for handling structured data in tables called DataFrames.
+## 4. Data Processing and Numerical Computation
 
-A DataFrame is similar to a spreadsheet, containing rows and columns.
+### 4.1 NumPy
 
-**Example in EngineQ:**
+NumPy provides numerical arrays and mathematical operations.
 
-Each experiment can be represented as one row containing:
+Potential uses:
 
-- Sensor sampling interval.
-- Transmission interval.
-- Processing location.
-- Model complexity.
-- Compression level.
-- Network condition.
-- Decision accuracy.
-- Latency.
-- Energy consumption proxy.
-- Bandwidth usage.
+- Numerical simulation.
+- Objective function calculations.
+- Statistical calculations.
+- Optimization-related computations.
+
+**Status:** Used in the current simulation and optimization implementation.
+
+### 4.2 Pandas
+
+Pandas provides tools for working with structured tabular data.
+
+Potential uses:
+
+- Reading and writing CSV files.
+- Processing experiment matrices.
+- Aggregating simulation replicates.
+- Preparing datasets for machine learning.
+- Comparing configuration performance.
+
+**Status:** Used extensively in the current implementation.
+
+### 4.3 CSV
+
+CSV files provide a simple format for exchanging structured data between independent Python modules.
+
+Current usage:
+
+- `data/experiment_matrix.csv`
+- `data/simulation_results.csv`
+- Configuration summaries.
+- Statistical and optimization reports.
+
+CSV is suitable for the current prototype because the experiment size is small and the scripts can operate independently.
+
+However, a more structured storage mechanism may be required as the platform grows.
+
+**Status:** Current data exchange mechanism.
+
+---
+
+## 5. Experiment Design
+
+### Python itertools
+
+The current experiment generator uses Python's `itertools.product` to generate full-factorial combinations of experimental factors.
+
+For the current four-factor experiment:
+
+| Factor | Levels |
+|---|---|
+| Sampling interval | 1, 15 minutes |
+| Transmission interval | 1, 15 minutes |
+| Model complexity | Lightweight, Heavy |
+| Compression | Off, Strong |
+
+The total number of configurations is:
+
+2 × 2 × 2 × 2 = 16.
+
+The module also randomizes execution order using a fixed seed for reproducibility.
+
+**Status:** Used in `experiment_design.py`.
+
+### Additional DoE Libraries
+
+Libraries such as SciPy and PyDOE can be evaluated if EngineQ requires more advanced experimental designs.
+
+Potential designs include:
+
+- Fractional factorial designs.
+- Latin Hypercube Sampling.
+- Response Surface Methodology.
+- Central Composite Designs.
+
+These may become useful when the number of experimental factors and levels increases.
+
+**Status:** Potential future extension. The current implementation does not depend on PyDOE3.
+
+---
+
+## 6. Simulation
+
+### Python-based Simulation
+
+The initial simulation engine is implemented using Python.
+
+It evaluates different experimental configurations and generates synthetic performance responses.
+
+Current simulation outputs include:
+
+- Decision quality.
+- Decision latency.
+- Energy proxy.
+- Bandwidth per day.
 - Reliability.
-- Water-use proxy.
 
-Pandas can filter, group, compare and analyse these experimental results.
+The current setup uses:
 
-**Decision:** Use Pandas as the primary data handling layer.
+- 16 configurations.
+- Five replicates per configuration.
+- 80 simulation observations.
 
-## 6. Design of Experiments and Statistical Analysis
+The simulator uses illustrative assumptions such as sensor reading size, packet overhead and network packet loss.
 
-### 6.1 Design of Experiments (DoE)
+These assumptions are not calibrated against real devices or field measurements.
 
-DoE is a systematic method for planning experiments.
+**Status:** Implemented as a Python simulation module.
 
-Instead of randomly changing system settings, DoE selects combinations of input factors so that their effects on the output responses can be studied.
+### Future Simulation Extensions
 
-For EngineQ, the factors are based on the IoT domain research:
+Future improvements may include:
 
-1. Sensor sampling interval.
-2. Data transmission interval.
-3. Processing location.
-4. Model complexity.
-5. Compression level.
-6. Network condition.
+- Environmental scenario variation.
+- More realistic sensor models.
+- Weather-dependent irrigation conditions.
+- Network delay and packet-loss models.
+- Processing-location comparisons.
+- Physical sensor validation.
 
-The responses include decision accuracy, latency, energy consumption proxy, bandwidth usage, reliability and water-use proxy.
+---
 
-### 6.2 PyDOE
+## 7. Statistical Analysis
 
-**What it is:** PyDOE is a Python package for generating experimental designs.
+### Statsmodels
 
-It supports factorial, fractional factorial and other experimental design methods.
+Statsmodels provides statistical modelling and hypothesis-testing capabilities.
 
-**How EngineQ can use it:**
+Potential uses:
 
-It can help generate structured combinations of the six controllable factors rather than manually creating every possible combination.
+- Analysis of Variance (ANOVA).
+- Regression analysis.
+- Statistical significance testing.
+- Estimation of factor effects.
 
-**Important dependency consideration:**
+The current implementation uses ANOVA to examine main effects and two-factor interactions.
 
-The PyDOE3 documentation states that PyDOE3 is no longer actively maintained and recommends migrating to the main PyDOE package.
+It also evaluates factor-level effects across simulation responses.
 
-**Decision:** Evaluate the current PyDOE package first. Do not make PyDOE3 a fixed dependency without checking whether a required feature is unavailable in PyDOE.
+**Status:** Used in `statistical_analysis.py`.
 
-### 6.3 SciPy and Statsmodels
+### Matplotlib
 
-**SciPy:** A scientific computing library that includes statistical and optimization functionality.
+Matplotlib is used for generating statistical plots.
 
-**Statsmodels:** A Python package used for statistical modelling and analysis.
+Potential visualizations:
 
-**How they can be used:**
-- Analyse the relationship between input factors and responses.
-- Fit regression models.
-- Estimate the effect of changing individual factors.
-- Study interactions between factors.
-- Support response-surface analysis where appropriate.
+- Main-effect plots.
+- Response comparisons.
+- Model evaluation plots.
+- Optimization result plots.
 
-**Decision:** Use SciPy and Statsmodels for statistical analysis and response modelling.
+**Status:** Used in the current statistical analysis workflow.
 
-## 7. Machine Learning
+---
+
+## 8. Predictive Modelling
 
 ### Scikit-learn
 
-**What it is:** Scikit-learn is an open-source Python machine learning library.
+Scikit-learn is selected for machine learning and predictive modelling.
 
-**How EngineQ can use it:**
+The current implementation evaluates three algorithms:
 
-After generating simulation results, a predictive model can learn the relationship between system configurations and their responses.
+**1. Linear Regression**
 
-For example:
+A basic regression model that estimates relationships between input factors and output responses.
 
-Input:
-- Sampling interval.
-- Transmission interval.
-- Processing location.
-- Model complexity.
-- Compression level.
-- Network condition.
+**2. Random Forest**
 
-Predicted output:
-- Expected latency.
-- Expected bandwidth usage.
-- Expected decision accuracy.
-- Expected energy consumption proxy.
+An ensemble learning method that combines multiple decision trees to improve prediction performance.
 
-A model could estimate the likely performance of a configuration before running a more expensive simulation.
+**3. Gradient Boosting**
 
-**Possible initial algorithms:**
-- Linear Regression: a simple baseline for predicting numerical responses.
-- Decision Tree: learns decision rules from data.
-- Random Forest: combines multiple decision trees.
-- Random Forest Regressor: suitable for predicting numerical performance measures.
+An ensemble technique that builds models sequentially to improve prediction accuracy.
 
-**Evaluation requirement:**
+The models estimate responses such as:
 
-The dataset must be divided into training and testing portions. The model should be evaluated on data it did not use during training.
+- Decision quality.
+- Decision latency.
+- Energy proxy.
+- Bandwidth.
+- Reliability.
 
-The predictive model must also be compared with a simple baseline. A trained model should not be considered successful merely because it produces predictions.
+### Model Evaluation
 
-**Decision:** Use Scikit-learn for the initial predictive modelling module.
+The current implementation uses GroupKFold cross-validation based on design run IDs.
 
-## 8. Classical Optimization
+This keeps replicates belonging to the same configuration within the same validation group.
 
-### SciPy Optimize
+Evaluation metrics include:
 
-**What it is:** SciPy Optimize provides algorithms for minimizing or maximizing objective functions subject to different conditions.
+- Mean Absolute Error (MAE).
+- Root Mean Squared Error (RMSE).
+- R² score.
 
-An objective function is a mathematical representation of what the system is trying to improve.
+### Joblib
 
-**Example in EngineQ:**
+Joblib is used to save trained machine learning models for later use.
 
-A system may attempt to:
-- Reduce latency.
-- Reduce energy consumption.
-- Reduce bandwidth usage.
-- Maintain acceptable decision accuracy.
-- Maintain reliability.
+**Status:** Scikit-learn and Joblib are used in `predictive_model.py`.
 
-These objectives may conflict. For example, increasing transmission frequency may improve responsiveness but increase bandwidth and energy consumption.
+---
 
-**Possible approaches:**
+## 9. Classical Optimization
+
+### 9.1 NumPy and Pandas
+
+These libraries support configuration aggregation, objective calculations and Pareto analysis.
+
+The current classical optimization module:
+
+- Reads simulation results.
+- Groups results by configuration.
+- Calculates average responses.
+- Evaluates multiple objectives.
+- Identifies Pareto-optimal configurations.
+
+The current objectives are:
+
+- Maximize decision quality.
+- Maximize reliability.
+- Minimize decision latency.
+- Minimize energy proxy.
+- Minimize bandwidth.
+
+**Status:** Implemented in `classical_optimization.py`.
+
+### 9.2 SciPy Optimize
+
+SciPy provides additional classical optimization algorithms.
+
+Potential future methods include:
+
 - Differential Evolution.
-- Constrained optimization.
-- Multi-objective optimization methods.
-- Genetic Algorithm and Particle Swarm Optimization, if separately implemented or added through suitable libraries.
+- Local minimization methods.
+- Dual Annealing.
 
-**Decision:** Establish a classical optimization baseline before introducing quantum-assisted approaches.
+These can be explored when the optimization problem requires searching beyond the current predefined configuration matrix.
 
-## 9. Quantum Optimization
+**Status:** Proposed extension, not the primary method used by the current Pareto analysis module.
 
-### 9.1 Qiskit
+### 9.3 OR-Tools
 
-**What it is:** Qiskit is an open-source software development kit for working with quantum computers and quantum circuits.
+Google OR-Tools is an open-source optimization suite.
 
-A quantum circuit is a sequence of operations performed on quantum bits (qubits).
+It supports:
 
-**Possible role in EngineQ:**
+- Constraint programming.
+- Mixed-integer optimization.
+- Routing and scheduling problems.
 
-A small optimization problem can be represented in a form suitable for a quantum optimization experiment.
+It may be useful if EngineQ develops more complex constrained optimization problems.
 
-For example, a simplified configuration-selection problem could be formulated as a binary optimization problem and explored using a quantum optimization workflow.
+**Status:** Optional future technology.
 
-### 9.2 Qiskit Aer
+---
 
-**What it is:** Qiskit Aer is a simulator for quantum circuits. It allows quantum circuits to be executed on a classical computer without requiring access to a physical quantum computer.
+## 10. Quantum Optimization
 
-**Why it is relevant:**
-- The team can experiment locally.
-- It avoids dependence on quantum hardware access.
-- It allows the quantum workflow to be tested using simulated circuits.
+### 10.1 Qiskit
 
-**Limitations:**
-- Simulation is still performed on classical hardware.
-- Larger quantum circuits can become computationally expensive.
-- A quantum simulation result does not establish a practical quantum advantage.
-- Qiskit Aer is currently in reduced maintenance mode, according to its project documentation.
+Qiskit is an open-source framework for developing quantum computing applications.
 
-**Decision:** Keep the quantum module separate from the classical optimization module. Use Qiskit and Qiskit Aer for a small experimental comparison, subject to installation and compatibility testing.
+Potential uses:
 
-The quantum experiment must be compared against a classical method solving the same problem under comparable conditions.
+- Constructing quantum circuits.
+- Representing optimization problems.
+- Implementing QAOA experiments.
+- Evaluating quantum algorithm behaviour.
 
-No quantum advantage should be claimed unless supported by measured evidence.
+The current implementation uses Qiskit for a QAOA-based configuration selection experiment.
 
-## 10. Database
+### 10.2 Qiskit Aer
 
-### SQLite
+Qiskit Aer provides quantum circuit simulation capabilities.
 
-**What it is:** SQLite is a relational database that stores information in a local database file. Unlike many database systems, it does not require a separate database server.
+It allows quantum circuits to be executed locally without requiring access to physical quantum hardware.
 
-**How EngineQ can use it:**
+The current implementation uses AerSimulator for local quantum circuit simulation.
 
-It can store:
-- Experiment configurations.
-- Generated DoE plans.
-- Simulation results.
-- Model evaluation metrics.
-- Optimization recommendations.
-- Experiment metadata and timestamps.
+### 10.3 QAOA
 
-**Advantages:**
-- No separate database server is required.
-- Suitable for local development.
-- Easy to back up and transfer.
-- Appropriate for a small prototype.
+The Quantum Approximate Optimization Algorithm is a hybrid quantum-classical algorithm.
 
-**Limitation:** A server-based database may be more suitable if the platform later needs concurrent users, centralized storage or larger-scale deployment.
+The current implementation:
 
-**Decision:** Use SQLite for the initial laptop-based MVP. Evaluate PostgreSQL if the project grows into a multi-user application.
+1. Reads the configuration summary.
+2. Normalizes selected objective values.
+3. Constructs a weighted objective.
+4. Creates a one-hot QUBO formulation.
+5. Runs QAOA using a quantum simulator.
+6. Uses a classical optimizer to tune circuit parameters.
+7. Evaluates sampled configurations.
 
-## 11. Data Visualization
+The current formulation considers decision quality, latency, energy proxy and bandwidth.
 
-### 11.1 Plotly
+Reliability is not currently included in the QAOA objective.
 
-**What it is:** Plotly is a Python visualization library for interactive charts.
+### 10.4 Feasibility and Limitations
 
-**Possible EngineQ visualizations:**
-- Factor versus response plots.
-- Latency comparison across configurations.
-- Energy versus accuracy trade-offs.
-- Correlation heatmaps.
-- Predicted versus actual response plots.
-- Optimization result comparisons.
+The current QAOA experiment is intended for small-scale research and feasibility testing.
 
-**Decision:** Use Plotly for interactive dashboard visualizations.
+Important limitations:
 
-### 11.2 Matplotlib
+- Quantum circuit simulation becomes expensive as qubit count increases.
+- QAOA performance depends on circuit depth and parameter optimization.
+- The hybrid algorithm includes classical computational overhead.
+- Simulation does not demonstrate quantum advantage.
+- The current classical and quantum implementations do not yet use identical objective formulations.
 
-Matplotlib is a Python library for producing static graphs.
+Qiskit and Qiskit Aer package versions must be checked for compatibility.
 
-It can be used for:
-- Research plots.
-- Statistical charts.
-- Exportable figures.
-- Comparisons that do not require interactive dashboard controls.
+The Qiskit Optimization package has had changes in its official support status, while Qiskit Aer has been placed in reduced maintenance mode. Therefore, the platform should avoid depending entirely on a specific quantum optimization package.
 
-**Decision:** Keep Matplotlib as a supporting visualization library rather than the primary dashboard charting tool.
+**Status:** Experimental implementation. Not a mandatory dependency for the core MVP.
 
-## 12. IoT Communication and Device Integration
+---
 
-### 12.1 MQTT
+## 11. IoT Communication and Device Integration
 
-**What it is:** MQTT is a lightweight messaging protocol commonly used in IoT systems.
+### 11.1 MQTT
 
-It allows devices to publish messages to a broker, while other devices or applications subscribe to receive those messages.
+MQTT is a lightweight publish/subscribe messaging protocol commonly used in IoT systems.
 
-**Example:**
+It allows devices to publish sensor readings to a broker, while other applications subscribe to receive the readings.
 
-A soil moisture sensor publishes a reading to a topic such as:
+Potential EngineQ applications:
 
-`irrigation/sensor/soil_moisture`
+- Receiving soil moisture readings.
+- Receiving temperature and humidity measurements.
+- Monitoring device communication.
+- Simulating different network conditions.
 
-A gateway or backend application subscribes to that topic and receives the reading.
+**Status:** Future integration.
 
-### 12.2 Mosquitto
+### 11.2 Mosquitto
 
-Mosquitto is an open-source MQTT broker.
+Eclipse Mosquitto is an open-source MQTT broker.
 
-It can be used to route messages between simulated devices, gateways and the EngineQ backend.
+It can be deployed locally to support communication between simulated or physical IoT devices and EngineQ.
 
-### 12.3 ESP32
+**Status:** Proposed for future integration.
 
-ESP32 is a microcontroller platform that can be used in IoT applications.
+### 11.3 ESP32
 
-It can later be used to collect sensor readings and transmit them to the platform through MQTT.
+ESP32 is a microcontroller platform with integrated wireless connectivity.
 
-**Initial approach:**
+It can be used to collect readings from sensors and transmit them to EngineQ.
 
-- Start with simulated sensor readings.
-- Use generated or publicly available datasets where appropriate.
-- Introduce MQTT-based simulated devices after the simulation workflow is working.
-- Consider physical ESP32 integration only after the software architecture is stable.
+Potential applications:
 
-This avoids making the first prototype dependent on hardware availability.
+- Soil moisture sensing.
+- Temperature and humidity sensing.
+- Wireless sensor communication.
+- Testing simulated assumptions against physical measurements.
 
-## 13. Proposed MVP Technology Decisions
+**Status:** Future hardware extension. The current prototype primarily uses synthetic sensor and simulation data.
 
-| Component | MVP decision | Future consideration |
-|---|---|---|
-| Language | Python | Retain |
-| Interface | Streamlit | Separate frontend if required |
-| Backend | Direct Python modules | FastAPI |
-| Numerical operations | NumPy | Retain |
-| Data processing | Pandas | Retain |
-| DoE | PyDOE | Evaluate additional design methods |
-| Statistical analysis | SciPy, Statsmodels | Retain |
-| Machine learning | Scikit-learn | Evaluate advanced models only if needed |
-| Classical optimization | SciPy Optimize | Add GA/PSO or multi-objective libraries if justified |
-| Quantum | Qiskit and Qiskit Aer | Explore hardware access only if justified |
-| Database | SQLite | PostgreSQL |
-| Visualization | Plotly | Retain; Matplotlib for static figures |
-| IoT communication | Simulated input initially | MQTT and Mosquitto |
-| Device integration | Simulated devices | ESP32 and sensors |
+---
 
-## 14. Laptop Feasibility
+## 12. External Data Acquisition Technologies
 
-The first version of EngineQ is intended to run on a normal development laptop.
+EngineQ may require external datasets to create realistic environmental scenarios for smart irrigation.
 
-The initial architecture avoids requiring:
-- A cloud server.
-- A physical IoT sensor network.
-- A dedicated GPU.
-- A physical quantum computer.
-- A distributed microservices deployment.
+Potential sources include:
 
-### Proposed execution flow
-
-1. The user opens the Streamlit application locally.
-2. The user configures the irrigation system factors.
-3. The DoE module generates experiment combinations.
-4. The simulation module generates system responses.
-5. Pandas and statistical modules analyse the results.
-6. Scikit-learn trains and evaluates predictive models.
-7. Classical optimization recommends suitable configurations.
-8. A small quantum experiment is executed separately using Qiskit Aer.
-9. SQLite stores the results.
-10. Streamlit displays the comparisons and recommendations.
-
-### Feasibility assessment
-
-The proposed software stack is suitable for a laptop-based prototype, provided that the team controls the experiment size and complexity.
-
-The main potential resource constraint is quantum circuit simulation, particularly as circuit size increases. Therefore, the quantum experiment should remain small.
-
-Actual performance must be verified through a local proof of concept. This document establishes architectural feasibility, not measured execution performance.
-
-## 15. Key Risks and Considerations
-
-| Risk | Consideration |
+| Source | Potential Use |
 |---|---|
-| Large experiment count | Use an appropriate fractional or space-filling DoE approach instead of testing every possible combination |
-| Poor-quality input data | Record data source, units, timestamps and missing values |
-| Synthetic data mistaken for real data | Label simulated, measured and estimated values separately |
-| Predictive model overfitting | Evaluate using held-out data and a baseline |
-| Conflicting optimization objectives | Report trade-offs instead of hiding them in a single score |
-| Quantum simulation overhead | Limit circuit size and compare against a classical baseline |
-| Dependency compatibility | Maintain a requirements file and test installations in a clean virtual environment |
-| Future integration complexity | Keep modules separated even within the modular monolith |
+| Landsat / USGS | Satellite-based land and vegetation observations |
+| Open-Meteo | Weather information |
+| India Meteorological Department | Weather and climate information |
+| data.gov.in | Public Indian datasets |
+| ISRO Bhuvan / VEDAS | Geospatial and Earth observation resources |
+| FAO WaPOR | Agricultural water productivity information |
+| Google Maps Platform | Geographic and location-related services |
 
-## 16. Conclusion
+These sources must be evaluated based on:
 
-A Python-based modular monolith using Streamlit, NumPy, Pandas, PyDOE, SciPy, Statsmodels, Scikit-learn, SQLite and Plotly is a practical starting point for EZERV EngineQ.
+- Data availability.
+- Geographic coverage.
+- Temporal resolution.
+- Usage restrictions.
+- API access requirements.
+- Relevance to the selected agricultural scenario.
 
-The initial system can operate entirely through local simulations and generated datasets. FastAPI and MQTT-based device communication can be introduced as the architecture matures.
+Satellite imagery and external datasets should not automatically be treated as direct soil moisture measurements.
 
-Qiskit and Qiskit Aer can support a small quantum optimization experiment, while classical optimization remains the primary baseline.
+**Status:** Research and future data integration.
 
-The proposed stack prioritizes low cost, modularity, reproducibility and laptop feasibility without claiming capabilities that have not yet been demonstrated.
+---
 
-## 17. References
+## 13. Storage
 
-1. Streamlit Documentation: https://docs.streamlit.io/
-2. FastAPI Documentation: https://fastapi.tiangolo.com/
-3. NumPy Documentation: https://numpy.org/doc/
-4. Pandas Documentation: https://pandas.pydata.org/docs/
-5. PyDOE Documentation: https://pydoe.github.io/pydoe/
-6. PyDOE3 Documentation and maintenance notice: https://pydoe3.readthedocs.io/
-7. SciPy Optimization Documentation: https://docs.scipy.org/doc/scipy/reference/optimize.html
-8. Scikit-learn Documentation: https://scikit-learn.org/stable/
-9. Qiskit Aer Documentation: https://qiskit.github.io/qiskit-aer/
-10. SQLite Documentation: https://www.sqlite.org/docs.html
-11. Plotly Python Documentation: https://plotly.com/python/
+### 13.1 CSV
+
+CSV files are currently used to exchange experimental data between scripts.
+
+Advantages:
+
+- Simple implementation.
+- Easy to inspect.
+- Supported by Python and spreadsheet applications.
+- Suitable for small experimental datasets.
+
+Limitations:
+
+- Limited support for concurrent access.
+- No built-in relational structure.
+- Requires additional management as datasets grow.
+
+### 13.2 SQLite
+
+SQLite is proposed as a lightweight relational database for future EngineQ development.
+
+Potential storage requirements:
+
+- Experiment configurations.
+- Simulation results.
+- Environmental inputs.
+- Predictive model evaluations.
+- Optimization recommendations.
+- Experiment metadata.
+
+SQLite is suitable for local laptop deployment because it does not require a separate database server.
+
+**Status:** Proposed extension. Current Story 3 scripts use CSV-based storage.
+
+---
+
+## 14. Visualization
+
+### Matplotlib
+
+Used for static statistical plots and analysis reports.
+
+### Plotly
+
+Proposed for interactive visualizations in the future dashboard.
+
+Potential visualizations include:
+
+- Factor effects.
+- Response comparisons.
+- Pareto frontiers.
+- Prediction performance.
+- Optimization trade-offs.
+- Experiment configuration summaries.
+
+**Status:** Matplotlib is used in the current analysis workflow. Plotly is a proposed extension.
+
+---
+
+## 15. Technology Stack Summary
+
+| Component | Selected Technology | Current Status |
+|---|---|---|
+| Programming language | Python | Implemented |
+| Dashboard | Streamlit | Planned |
+| API | FastAPI | Optional future extension |
+| Numerical computation | NumPy | Implemented |
+| Data processing | Pandas | Implemented |
+| Experiment generation | Python itertools | Implemented |
+| Simulation | Python | Implemented |
+| Statistical analysis | Statsmodels | Implemented |
+| Static visualization | Matplotlib | Implemented |
+| Predictive modelling | Scikit-learn | Implemented |
+| Model persistence | Joblib | Implemented |
+| Classical optimization | NumPy, Pandas | Implemented |
+| Additional optimization | SciPy Optimize | Proposed |
+| Constraint optimization | OR-Tools | Optional |
+| Quantum algorithms | Qiskit | Experimental |
+| Quantum simulation | Qiskit Aer | Experimental |
+| Current data exchange | CSV | Implemented |
+| Database | SQLite | Planned |
+| IoT messaging | MQTT, Mosquitto | Planned |
+| Physical devices | ESP32 | Planned |
+| External data | Public datasets and APIs | Under research |
+| Interactive visualization | Plotly | Planned |
+
+---
+
+## 16. Laptop Feasibility
+
+The initial EngineQ prototype is designed to run on a conventional laptop.
+
+### Current requirements
+
+- Python environment.
+- NumPy and Pandas.
+- Statsmodels and Matplotlib.
+- Scikit-learn and Joblib.
+- Qiskit and Qiskit Aer.
+- Local CSV storage.
+
+### Expected feasibility
+
+| Component | Laptop Feasibility |
+|---|---|
+| Experiment generation | High |
+| Small synthetic simulations | High |
+| Statistical analysis | High |
+| Predictive modelling on small datasets | High |
+| Classical Pareto analysis | High |
+| Small QAOA circuit simulation | Feasible, depending on circuit size |
+| Large quantum circuit simulation | Potentially resource-intensive |
+| Streamlit dashboard | High |
+| Local SQLite storage | High |
+| MQTT and ESP32 integration | Feasible with suitable local setup and hardware |
+
+The current experiment contains only 80 simulation observations, making the initial statistical and predictive modelling tasks manageable on a standard laptop.
+
+Quantum simulation requires additional attention because memory and computation requirements grow with circuit size.
+
+---
+
+## 17. Risks and Technology Considerations
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Synthetic data may not represent real farm conditions | Limited real-world validity | Validate against suitable datasets and physical measurements |
+| External APIs may have access restrictions | Data acquisition delays | Evaluate free access, licensing and usage limits |
+| Increasing experiment size | Higher simulation cost | Use efficient experimental designs |
+| Quantum simulator resource requirements | Limited problem size | Restrict initial QAOA experiments to small formulations |
+| Package version incompatibility | Installation or execution failures | Maintain a tested requirements file |
+| CSV-based storage limitations | Difficulties as data grows | Introduce SQLite when required |
+| Different optimization objectives | Invalid algorithm comparison | Align objective definitions and constraints |
+
+---
+
+## 18. Conclusion
+
+The proposed EngineQ technology stack prioritizes open-source Python technologies that support rapid prototyping, experimentation and local execution.
+
+The current implementation establishes a working foundation through experiment generation, synthetic simulation, statistical analysis, predictive modelling, classical Pareto optimization and experimental QAOA optimization.
+
+Streamlit, SQLite, MQTT, ESP32 and external dataset ingestion remain future integration areas.
+
+The recommended development approach is to retain Python as the common application foundation, maintain clear module boundaries and introduce additional infrastructure only when the requirements justify it.
+
+This allows EngineQ to evolve from a laptop-based experimental prototype into a more integrated IoT and Edge AI engineering intelligence platform.

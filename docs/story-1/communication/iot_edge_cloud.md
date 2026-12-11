@@ -1,489 +1,582 @@
-# Story 1: IoT, Edge and Cloud Communication Research
+# EZERV EngineQ – IoT, Edge and Cloud Communication Research
 
 ## 1. Objective
 
-This document studies how IoT devices communicate with gateways, edge computing systems and cloud platforms.
+This document examines the communication architecture required for EZERV EngineQ, an engineering intelligence platform designed to evaluate and optimize IoT and Edge AI system configurations.
 
-The purpose is to define how EngineQ can represent and evaluate different IoT communication and processing architectures.
+The initial demonstration focuses on smart irrigation, where sensor readings and environmental conditions influence irrigation decisions.
 
-The initial demonstration uses a smart-irrigation system. The system collects soil moisture and environmental information, processes the readings and determines whether irrigation is required.
+The platform should eventually support different processing locations, communication methods and network conditions so that their effects on system performance can be evaluated.
 
-EngineQ should be capable of comparing different approaches, such as:
+The research focuses on:
 
-- Processing sensor data directly on the device.
-- Sending data to a nearby gateway for processing.
-- Sending data to a cloud server for processing.
-- Using a combination of edge and cloud processing.
+- Understanding IoT device, gateway, edge and cloud components.
+- Evaluating communication protocols.
+- Exploring MQTT-based device communication.
+- Understanding the differences between edge and cloud processing.
+- Identifying network performance parameters relevant to EngineQ.
+- Defining a communication architecture that can be integrated into the existing Python application.
 
-The initial implementation will use simulated devices and data. Physical sensor integration can be considered later.
+The current prototype uses synthetic simulation inputs and CSV files. Physical IoT communication is a planned extension.
+
+---
 
 ## 2. Understanding the IoT Communication Architecture
 
-An IoT system generally contains several components that work together.
+An IoT system consists of devices that collect information, communication components that transfer it and computing systems that process the information.
 
-### 2.1 IoT Device
+For a smart-irrigation system, the architecture may contain the following components.
 
-An IoT device is a physical device that interacts with the real world.
+### 2.1 IoT Devices
 
-It may collect information using sensors or control physical equipment using actuators.
+IoT devices are physical hardware components that interact with the environment.
 
-Examples:
-- Soil moisture sensor.
-- Temperature and humidity sensor.
-- Water flow sensor.
-- ESP32 microcontroller.
-- Irrigation pump controller.
+Examples include:
 
-In the smart-irrigation example, a soil moisture sensor measures the moisture present in the soil.
+- Soil moisture sensors.
+- Temperature sensors.
+- Humidity sensors.
+- Water-level sensors.
+- Microcontrollers such as ESP32.
 
-The sensor produces a reading, which can be transmitted to another component for processing.
+In a smart-irrigation application, soil moisture sensors collect readings that help determine whether irrigation is required.
+
+The readings can be transmitted to another computing component for processing.
 
 ### 2.2 Gateway
 
-A gateway acts as an intermediate point between IoT devices and other systems.
+A gateway acts as an intermediate communication component between IoT devices and other systems.
 
-It can collect information from multiple devices, organize the readings and forward them to another processing system.
+Its responsibilities may include:
 
-It may also:
-- Convert between communication protocols.
-- Filter unnecessary data.
-- Combine readings from multiple sensors.
-- Forward information to an edge system or cloud.
-- Support communication between devices that cannot communicate directly with the cloud.
+- Collecting readings from multiple devices.
+- Converting communication protocols.
+- Filtering or aggregating sensor data.
+- Forwarding readings to edge or cloud systems.
+- Managing communication between different networks.
 
-For example, several soil moisture sensors across a field may send readings to one gateway. The gateway forwards the readings to the processing system.
-
-A gateway is not necessarily a powerful computer. It may be a dedicated device or a software service running on an existing computer.
+A gateway is particularly useful when multiple devices use different communication technologies.
 
 ### 2.3 Edge Computing
 
-Edge computing means processing data close to where it is generated rather than sending every operation to a distant cloud server.
+Edge computing refers to processing data close to the source where it is generated.
 
-An edge system may be a gateway, a local computer or another capable device.
+Instead of sending every sensor reading to a remote cloud server, some computations can be performed locally.
 
-Example:
+For smart irrigation, an edge device could:
 
-A soil moisture sensor reports that the soil is dry. An edge system processes the reading and decides whether irrigation should be activated.
+1. Receive soil moisture readings.
+2. Process the readings locally.
+3. Run a lightweight decision model.
+4. Determine whether irrigation is required.
+5. Send only the resulting decision or summarized data to the cloud.
 
 **Advantages:**
-- Can reduce communication delay.
-- Can reduce the amount of data sent to the cloud.
-- Can support local decisions when internet connectivity is unavailable, if the system is designed for it.
-- Can reduce dependence on continuous cloud communication.
+
+- Lower communication latency in suitable deployments.
+- Reduced dependence on continuous internet connectivity.
+- Potential reduction in transmitted data.
+- Better support for time-sensitive local decisions.
 
 **Limitations:**
-- Edge devices have limited computing resources compared with many cloud servers.
-- Software must be deployed and maintained on local devices.
-- Complex models may not be suitable for smaller hardware.
+
+- Limited computing resources.
+- Hardware and maintenance requirements.
+- More difficult deployment and model updates across multiple devices.
 
 ### 2.4 Cloud Computing
 
-Cloud computing uses remote computing infrastructure accessed through a network, typically the internet.
+Cloud computing provides remote computing and storage resources.
 
-The cloud can provide:
-- Centralized data storage.
-- Large-scale processing.
-- Machine learning model training.
-- Long-term analytics.
-- Monitoring across multiple locations.
-- Remote access to dashboards and services.
+Instead of relying entirely on local hardware, data can be transmitted to cloud infrastructure for processing.
 
-For example, irrigation data from multiple farms could be sent to a cloud platform for long-term analysis.
+Potential responsibilities include:
+
+- Storing historical sensor readings.
+- Running computationally intensive models.
+- Analysing data across multiple farms.
+- Generating reports.
+- Monitoring devices remotely.
+- Supporting centralized optimization.
 
 **Advantages:**
-- Can provide greater computing and storage capacity.
-- Allows centralized monitoring.
-- Supports analysis across multiple devices and locations.
-- Makes remote access easier.
+
+- Access to scalable computing resources.
+- Centralized storage and monitoring.
+- Easier integration of multiple data sources.
+- Support for larger analytical workloads.
 
 **Limitations:**
-- Communication depends on network availability.
-- Data transmission introduces additional latency.
-- Sending frequent readings can increase bandwidth usage.
-- Cloud services may introduce recurring costs.
 
-## 3. Comparing Device, Edge and Cloud Processing
+- Dependence on network connectivity.
+- Communication latency.
+- Data transmission costs.
+- Potential privacy and security concerns.
 
-The same task can be processed at different locations.
+---
 
-| Processing location | Where computation happens | Example |
-|---|---|---|
-| Device | On the IoT device itself | ESP32 checks whether soil moisture is below a threshold |
-| Edge | On a nearby gateway or local computer | Gateway analyses readings from multiple sensors |
-| Cloud | On a remote server | Cloud application analyses readings from multiple farms |
+## 3. Device, Edge and Cloud Processing Comparison
 
-### Example: Smart Irrigation
+EngineQ should evaluate how different processing locations affect system performance.
 
-Assume the soil moisture reading is 18%.
+| Processing Location | Description | Potential Advantages | Limitations |
+|---|---|---|---|
+| Device | Processing directly on the microcontroller | Local response, reduced communication | Limited computing resources |
+| Edge | Processing on a nearby gateway or edge computer | Lower dependence on remote cloud | Requires additional hardware |
+| Cloud | Processing on remote infrastructure | Greater computing and storage capacity | Network dependence and communication latency |
 
-The system has a threshold of 25%. If the reading falls below the threshold, irrigation may be required.
+### Smart-Irrigation Example
+
+Consider a soil moisture sensor that measures the moisture level of agricultural soil.
 
 **Device processing:**
 
-The ESP32 receives the sensor value and performs the threshold comparison itself.
+The microcontroller processes the sensor reading and makes a simple irrigation decision locally.
 
 **Edge processing:**
 
-The sensor sends the reading to a nearby gateway. The gateway compares the reading against the threshold and makes the decision.
+The sensor sends readings to a nearby gateway. The gateway processes the data using a lightweight model and determines whether irrigation is required.
 
 **Cloud processing:**
 
-The sensor sends the reading through a gateway or internet connection to a cloud application. The cloud application performs the comparison and returns a decision.
+The readings are transmitted to a remote server. The cloud application processes the data and generates an irrigation recommendation.
 
-The result may be the same, but the communication path, delay, energy usage and network dependency can differ.
+The same sensor input can therefore produce different system performance depending on where the processing takes place.
 
-These differences are exactly what EngineQ should evaluate.
+This makes processing location an important experimental factor in EngineQ.
 
-## 4. Communication Between IoT Components
+---
 
-Different communication technologies are used depending on the distance, power requirements, data rate and system design.
+## 4. Communication Protocols
+
+Communication protocols define how devices exchange information.
+
+Different protocols are suitable for different IoT requirements.
 
 ### 4.1 Wi-Fi
 
-Wi-Fi allows devices to communicate over a wireless local area network.
+Wi-Fi provides wireless network connectivity.
 
-It is commonly used when devices need to transmit data to a local network or internet-connected system.
+Potential applications:
 
-Example:
-- ESP32 sends sensor readings to a local computer.
-- A gateway receives readings over Wi-Fi.
+- ESP32 sensor communication.
+- Sending readings to a local gateway.
+- Connecting devices to an internet-enabled network.
 
-Advantages:
+**Advantages:**
+
 - Widely available.
-- Supports relatively high data rates compared with many low-power IoT protocols.
-- Easy to use in prototypes.
+- Supports relatively high data rates.
+- Convenient for local network communication.
 
-Limitations:
-- Requires network infrastructure.
-- Can consume more power than some low-power communication technologies.
-- Coverage depends on access-point range and environmental conditions.
+**Limitations:**
+
+- Higher power requirements than some low-power alternatives.
+- Network coverage limitations.
+- Dependence on Wi-Fi infrastructure.
 
 ### 4.2 Bluetooth Low Energy (BLE)
 
-BLE is a wireless communication technology designed for devices that need to exchange small amounts of data while conserving power.
+BLE is a wireless communication technology designed for low-power devices.
 
-It is suitable for short-range communication.
+Potential applications:
 
-Example:
-A battery-powered sensor sends readings to a nearby gateway using BLE.
+- Short-range sensor communication.
+- Communication between nearby devices.
+- Battery-powered IoT applications.
 
-Advantages:
-- Designed for low-power communication.
-- Useful for short-range sensor-to-gateway communication.
+**Advantages:**
 
-Limitations:
-- Shorter practical range than many Wi-Fi deployments.
-- May require a gateway or device with BLE support to forward readings elsewhere.
+- Designed for low-energy communication.
+- Suitable for short-range applications.
 
-### 4.3 MQTT
+**Limitations:**
 
-MQTT stands for Message Queuing Telemetry Transport.
+- Limited communication range compared with many Wi-Fi deployments.
+- May require a gateway for internet connectivity.
 
-It is a lightweight messaging protocol commonly used in IoT systems.
+### 4.3 HTTP
 
-It uses a publish/subscribe communication model.
+HTTP is a request-response communication protocol commonly used by web applications and APIs.
 
-Instead of one device directly sending information to another specific device, messages are sent through an MQTT broker.
+For example, an IoT device may send a sensor reading to a server using an HTTP POST request.
 
-The main components are:
+**Advantages:**
 
-**Publisher:** The device or application that sends a message.
+- Widely supported.
+- Easy integration with web services.
+- Suitable for REST API communication.
 
-**Subscriber:** The device or application that receives messages by subscribing to a topic.
+**Limitations:**
 
-**Broker:** The intermediary that receives published messages and distributes them to the appropriate subscribers.
+- Request-response communication may introduce additional overhead for frequent sensor updates.
+- Not inherently designed around lightweight publish/subscribe messaging.
 
-Example:
+### 4.4 MQTT
 
-1. A soil moisture sensor publishes a reading.
-2. The message is sent to an MQTT broker.
-3. An edge application subscribed to the relevant topic receives it.
-4. The application processes the reading.
-5. The result can be published to another topic.
+MQTT is a lightweight publish/subscribe messaging protocol designed for communication between devices and applications.
 
-Example MQTT topic:
+It is particularly relevant to IoT environments where devices may have limited resources or unreliable network connections.
 
-`engineq/irrigation/field1/soil_moisture`
+MQTT uses a broker to manage message distribution.
 
-Example payload:
+Its main components are:
+
+**Publisher:** A device or application that sends a message.
+
+**Subscriber:** A device or application that receives messages from a topic.
+
+**Broker:** The component that receives published messages and forwards them to relevant subscribers.
+
+For example:
+
+1. An ESP32 collects a soil moisture reading.
+2. The ESP32 publishes the reading to an MQTT topic.
+3. An MQTT broker receives the message.
+4. An EngineQ application subscribed to that topic receives the reading.
+5. The application validates and processes the data.
+
+**Advantages:**
+
+- Lightweight messaging.
+- Publish/subscribe communication.
+- Suitable for device-to-application communication.
+- Supports different Quality of Service levels.
+
+**Limitations:**
+
+- Requires a broker.
+- Requires suitable security configuration.
+- Message delivery depends on network and broker availability.
+
+MQTT is a suitable candidate for future EngineQ device integration.
+
+---
+
+## 5. MQTT Architecture for EngineQ
+
+A possible MQTT-based architecture is:
+
+```mermaid
+flowchart LR
+
+    SENSOR["Soil Moisture Sensor"]
+    ESP["ESP32 Microcontroller"]
+    BROKER["MQTT Broker"]
+    ENGINEQ["EngineQ Data Ingestion"]
+    SIM["Simulation / Analysis"]
+    STORAGE["Results Storage"]
+
+    SENSOR --> ESP
+    ESP -->|"Publish sensor readings"| BROKER
+    BROKER -->|"Subscribe to sensor topic"| ENGINEQ
+    ENGINEQ --> SIM
+    SIM --> STORAGE
+```
+
+### Example MQTT Topic Structure
+
+Topics can be organized according to device type and location.
+
+For example:
+
+```text
+engineq/farm1/field1/soil_moisture
+engineq/farm1/field1/temperature
+engineq/farm1/field1/humidity
+engineq/farm1/device1/status
+```
+
+This structure helps separate readings from different devices and locations.
+
+### Example Sensor Payload
+
+A device could publish a JSON message such as:
 
 ```json
 {
   "device_id": "sensor_01",
-  "soil_moisture": 18.0,
-  "temperature": 32.5,
-  "timestamp": "2026-12-11T10:30:00Z"
+  "timestamp": "2026-12-12T10:30:00Z",
+  "soil_moisture": 32.5,
+  "temperature": 29.4,
+  "humidity": 65.2
 }
 ```
 
-This is an illustrative message structure, not a measurement from an actual device.
+The values are illustrative and do not represent actual sensor measurements.
 
-### 4.4 HTTP
+EngineQ should validate incoming messages before using them in simulations or analytical workflows.
 
-HTTP is a request-response communication protocol widely used by websites and web APIs.
+Validation may include:
 
-A client sends a request to a server, and the server returns a response.
+- Checking whether required fields exist.
+- Checking data types.
+- Validating measurement units.
+- Checking timestamps.
+- Detecting missing or out-of-range readings.
+- Recording device identifiers and data provenance.
 
-Example:
-An IoT gateway sends a POST request containing sensor readings to a backend API.
+---
 
-HTTP is useful for:
-- Communication between the dashboard and backend.
-- Sending batches of readings to an API.
-- Integrating external data services.
+## 6. Network Performance Parameters
 
-MQTT is often more suitable for continuous IoT messaging, while HTTP is useful for application-level requests and integrations. The choice depends on the communication requirements.
+EngineQ needs to evaluate how communication conditions influence IoT and Edge AI performance.
 
-## 5. MQTT Broker and Mosquitto
-
-An MQTT broker is the central component that manages message distribution between publishers and subscribers.
-
-Mosquitto is an open-source MQTT broker that can be installed and run locally.
-
-For EngineQ, Mosquitto could support a future prototype in which:
-
-- Simulated sensors publish readings.
-- A gateway or edge application subscribes to the readings.
-- The backend processes the incoming data.
-- Results are published for other components to consume.
-
-This allows the communication workflow to be tested without requiring a physical sensor network.
-
-The initial prototype does not need a cloud MQTT service. A locally running broker is sufficient for a basic communication demonstration.
-
-## 6. Understanding Network Conditions
-
-Real IoT systems do not always operate under ideal network conditions.
-
-Network behaviour can affect the time required to transfer information and whether messages reach their destination.
-
-EngineQ should consider the following conditions.
+Important network parameters include:
 
 ### 6.1 Latency
 
-Latency is the time taken for information to travel from its source to its destination.
+Latency is the time taken for data to travel from its source to its destination.
 
-For example, if a sensor sends a reading and the backend receives it after 200 milliseconds, the communication delay is 200 milliseconds.
+For example, it may represent the time between an ESP32 transmitting a sensor reading and EngineQ receiving it.
 
-Latency matters when the system needs to make time-sensitive decisions.
+Lower latency is generally preferable for time-sensitive applications.
 
 ### 6.2 Bandwidth
 
-Bandwidth refers to the capacity of a communication connection to transfer data.
+Bandwidth represents the amount of data that can be transmitted over a communication channel within a given time.
 
-A system transmitting large amounts of sensor data may require more bandwidth.
-
-Increasing the transmission frequency can also increase the total amount of data transferred.
+Frequent sensor transmissions and larger payloads can increase bandwidth requirements.
 
 ### 6.3 Packet Loss
 
-Data transmitted across a network is carried in units called packets.
+Packet loss occurs when transmitted packets fail to reach their destination.
 
-Packet loss occurs when some packets fail to reach their destination.
+It can affect the availability and completeness of sensor readings.
 
-This can result in missing sensor readings or incomplete information.
+### 6.4 Jitter
 
-### 6.4 Network Availability
+Jitter refers to variation in packet delivery delay.
 
-Network availability describes whether a communication connection is accessible when required.
+For example, sensor messages may arrive at irregular intervals even when the device publishes them at a fixed interval.
 
-A poor or unavailable network may prevent sensor readings from reaching a cloud service.
+### 6.5 Availability
 
-An edge system may still be able to process data locally if the system supports offline operation.
+Availability describes whether a device or communication service is accessible when required.
 
-### 6.5 Jitter
-
-Jitter is the variation in packet delivery delay.
-
-For example, readings may arrive after 100 milliseconds, 150 milliseconds and 400 milliseconds instead of arriving at consistent intervals.
-
-This can affect systems that depend on predictable communication timing.
+A network with frequent disconnections may affect the reliability of cloud-dependent processing.
 
 ### Relevance to EngineQ
 
-The network condition factor in the IoT domain research should be translated into measurable simulation parameters.
+| Parameter | Potential Effect |
+|---|---|
+| Latency | Decision response time |
+| Bandwidth | Communication resource consumption |
+| Packet loss | Reliability and missing readings |
+| Jitter | Consistency of message delivery |
+| Availability | Continuity of system operation |
 
-Instead of treating Good, Moderate and Poor as vague labels, each condition should eventually have defined assumptions such as:
+The simulator should eventually allow network conditions to be varied independently so that their impact can be evaluated.
 
-- Network latency.
-- Packet loss probability.
-- Available bandwidth.
-- Connection availability.
-- Delay variation.
+---
 
-The actual numerical values should be selected from relevant research or explicitly documented assumptions. They should not be presented as measurements from a real farm unless measured data is available.
+## 7. Relationship with EngineQ Experimental Factors
 
-## 7. Communication Architecture Options for EngineQ
+The communication architecture directly influences several experimental factors identified in the smart-irrigation domain research.
 
-### Architecture A: Device-to-Cloud
+| Experimental Factor | Relevance |
+|---|---|
+| Sensor sampling interval | Determines how frequently sensors collect readings |
+| Data transmission interval | Determines how frequently readings are transmitted |
+| Processing location | Determines where computations are performed |
+| Model complexity | Influences processing requirements |
+| Compression level | Influences transmitted data size |
+| Network condition | Influences communication performance |
 
-Flow:
+These factors interact with one another.
 
-Sensor → Network → Cloud Application → Result
+For example:
 
-The device sends readings to a cloud application, where processing takes place.
+- Increasing the sampling frequency may increase the number of sensor readings.
+- Increasing the transmission frequency may increase communication overhead.
+- Stronger compression may reduce transmitted data volume but require additional processing.
+- Cloud processing may increase dependence on network availability.
+- Edge processing may reduce remote communication requirements but consume local computing resources.
 
-Advantages:
-- Centralized processing.
-- Easier long-term storage and monitoring.
-- Suitable when devices have limited processing capability.
+EngineQ should investigate these trade-offs through controlled experiments.
 
-Limitations:
-- Depends on network connectivity.
-- Communication delay may affect decisions.
-- Frequent data transmission may increase bandwidth consumption.
+---
 
-### Architecture B: Device-to-Edge
+## 8. Proposed EngineQ Communication Architecture
 
-Flow:
+The intended architecture can support three processing configurations.
 
-Sensor → Local Gateway/Edge System → Result
+### 8.1 Device-to-Cloud
 
-The device sends readings to a nearby processing system.
+Sensor readings are transmitted directly from IoT devices to a cloud application.
 
-Advantages:
-- Local decisions can be made with lower communication dependency.
-- Less data needs to be transmitted to a remote server.
-- Useful when connectivity is unreliable.
+Potential use:
 
-Limitations:
-- Edge hardware has limited resources.
-- Local software deployment and maintenance are required.
-- Long-term centralized analysis may need another data transfer path.
+- Centralized data processing.
+- Historical data storage.
+- Remote analytics.
 
-### Architecture C: Device-to-Edge-to-Cloud
+### 8.2 Device-to-Edge
 
-Flow:
+Sensor readings are transmitted to a nearby edge device for local processing.
 
-Sensor → Edge Gateway → Cloud Application → Dashboard
+Potential use:
 
-The edge system performs immediate processing, while selected data is forwarded to the cloud for storage and broader analysis.
+- Faster local decisions.
+- Reduced dependence on remote connectivity.
+- Local control and monitoring.
 
-Advantages:
-- Combines local processing with centralized analytics.
-- Can reduce unnecessary cloud transmission.
-- Supports local decisions and long-term monitoring.
+### 8.3 Device-to-Edge-to-Cloud
 
-Limitations:
-- More components must be managed.
-- Data synchronization and communication need to be handled.
-- The system requires clear decisions about which operations happen locally and which happen remotely.
+The edge device processes incoming sensor readings and forwards selected information to cloud infrastructure.
 
-### Proposed direction
+Potential use:
 
-EngineQ should support comparing all three architecture patterns conceptually and through simulation.
+- Local decision-making.
+- Centralized historical analysis.
+- Reduced transmission of unnecessary raw readings.
 
-The initial MVP does not need to deploy three separate physical systems. It can model their differences using configurable processing and communication assumptions.
+These configurations provide a basis for evaluating different processing locations.
 
-## 8. How This Fits into EngineQ
+---
 
-EngineQ is intended to evaluate how different system configurations affect performance.
+## 9. Current Implementation and Future Integration
 
-The communication and processing architecture can be represented through the following configurable factors:
+The current Story 3 implementation is primarily a software simulation workflow.
 
-| Factor | Possible values or parameters | Effect to investigate |
-|---|---|---|
-| Processing location | Device, Edge, Cloud | Processing delay and resource usage |
-| Sensor sampling interval | Configurable time interval | Reading frequency and data volume |
-| Transmission interval | Configurable time interval | Communication frequency and bandwidth |
-| Network condition | Good, Moderate, Poor, with defined parameters | Latency, packet loss and reliability |
-| Compression level | Off, Light, Strong | Data volume and processing overhead |
-| Model complexity | Lightweight, Medium, Heavy | Processing time and resource requirements |
+It does not yet demonstrate physical sensor communication or MQTT-based ingestion.
 
-These factors should be evaluated against the responses defined in the IoT domain research:
+### Current Implementation
 
-- Decision accuracy or quality.
-- Latency.
-- Energy consumption proxy.
-- Bandwidth or data volume.
-- Reliability.
-- Water-use proxy.
+- Synthetic simulation inputs are used.
+- Experiment configurations are generated using Python.
+- Simulation outputs are stored in CSV files.
+- Statistical analysis and predictive modelling consume the generated results.
+- Classical and quantum optimization modules operate on the resulting datasets.
 
-The architecture document should preserve the distinction between controllable factors and environmental inputs.
+### Planned Extensions
 
-For example, weather and crop water demand influence the irrigation scenario, but they are not communication architecture choices.
+- ESP32-based sensor integration.
+- MQTT broker deployment using Mosquitto.
+- Live sensor data ingestion.
+- Device and field identification.
+- Validation of incoming sensor payloads.
+- Edge processing experiments.
+- Cloud-based data storage and analysis.
 
-## 9. Proposed EngineQ Data Flow
+The communication interface should be designed so that future sensor data can be introduced without requiring major changes to the statistical and optimization modules.
 
-The following describes the planned software workflow.
-
-1. **Data generation or acquisition:** Readings are obtained from simulated devices or suitable datasets.
-2. **Device layer:** Sensor readings are represented as messages with device identifiers and timestamps.
-3. **Communication layer:** Messages are transferred through a simulated communication path or MQTT.
-4. **Processing layer:** The configured device, edge or cloud processing model processes the readings.
-5. **Simulation layer:** EngineQ calculates the expected communication and processing behaviour under the selected assumptions.
-6. **Analysis layer:** Results are evaluated using statistical and predictive models.
-7. **Optimization layer:** Classical and experimental quantum-assisted methods explore suitable configurations.
-8. **Presentation layer:** The dashboard displays comparisons and recommendations.
+---
 
 ## 10. Security and Reliability Considerations
 
-Communication between IoT devices and backend systems must consider security.
+IoT communication systems should account for security and reliability from the beginning.
 
 Important considerations include:
 
-- Authentication: verifying the identity of devices and applications.
-- Authorization: deciding which devices can publish or receive specific messages.
-- Encryption: protecting information while it is transmitted.
-- Secure credentials: avoiding hardcoded passwords and secret keys.
-- Message validation: checking that incoming data has the expected format and valid values.
-- Device identification: associating messages with the correct device.
-- Reliability: handling missing, delayed or duplicate messages.
+### Authentication
 
-For an initial local prototype, the team should still use clear device identifiers and validate message formats.
+Devices should be authenticated before being allowed to publish or receive messages.
 
-A production system would additionally require properly configured transport encryption, device credentials and access controls.
+### Encryption
 
-## 11. Implementation Plan
+Communication should use suitable encryption mechanisms, such as TLS where supported.
 
-### Phase 1: Simulation without hardware
+### Access Control
 
-- Generate sample soil moisture and environmental readings.
-- Represent devices through Python classes or simple data structures.
-- Simulate device, edge and cloud processing paths.
-- Add configurable latency and packet-loss assumptions.
-- Compare the resulting performance measures.
+Devices should only access the topics and resources required for their functionality.
 
-### Phase 2: Communication prototype
+### Data Validation
 
-- Install a local MQTT broker such as Mosquitto.
-- Create a simulated sensor publisher.
-- Create an MQTT subscriber representing the gateway or backend.
-- Send readings in JSON format.
-- Record received messages and timestamps.
-- Test different transmission intervals.
+Incoming sensor readings should be checked for valid formats, ranges and timestamps.
 
-### Phase 3: Physical device integration
+### Failure Handling
 
-- Explore ESP32-based sensor acquisition.
-- Connect an actual soil moisture sensor.
-- Publish readings through MQTT.
-- Compare physical readings with the simulated data.
-- Document hardware limitations and measurement differences.
+The application should account for:
 
-### Phase 4: Extended architecture
+- Temporary network disconnections.
+- Missing sensor readings.
+- Duplicate messages.
+- Invalid payloads.
+- Broker unavailability.
 
-- Evaluate edge deployment on a local computer or gateway.
-- Introduce a cloud endpoint if required.
-- Study synchronization between local and cloud storage.
-- Evaluate security and scalability requirements.
+### Safe Physical Control
 
-## 12. Research Conclusions
+Any future integration with irrigation pumps or valves must include independent safety mechanisms.
 
-The communication architecture of EngineQ should be modular enough to represent device, edge and cloud processing without requiring all three to be physically deployed in the first version.
+Optimization recommendations should not directly control physical equipment without suitable validation and safety checks.
 
-MQTT is a suitable protocol to investigate for IoT messaging because its publish/subscribe model separates message producers from consumers.
+---
 
-A local MQTT broker such as Mosquitto can support early communication experiments without requiring paid cloud infrastructure.
+## 11. Recommended Development Approach
 
-The most practical implementation sequence is to begin with simulated readings, introduce simulated network behaviour, demonstrate MQTT communication locally and then consider physical ESP32 integration.
+The communication architecture should be developed incrementally.
 
-The platform should clearly distinguish actual measurements, public dataset values, synthetic simulation outputs and estimated performance values.
+### Phase 1: Software Simulation
 
-## 13. References
+- Generate synthetic sensor readings.
+- Simulate network conditions.
+- Evaluate sampling and transmission intervals.
+- Measure latency, bandwidth and reliability proxies.
 
-1. OASIS MQTT Version 5.0 Standard: https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
-2. AWS IoT Core - MQTT: https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html
-3. AWS IoT Lens - Edge Computing: https://docs.aws.amazon.com/wellarchitected/latest/iot-lens/iot-edge-computing.html
-4. AWS IoT Core - How It Works: https://docs.aws.amazon.com/iot/latest/developerguide/aws-iot-how-it-works.html
-5. Eclipse Mosquitto: https://mosquitto.org/
+### Phase 2: Local MQTT Integration
+
+- Set up a local Mosquitto broker.
+- Create a simulated MQTT publisher.
+- Subscribe to sensor topics using Python.
+- Validate and store incoming messages.
+
+### Phase 3: Physical IoT Integration
+
+- Connect an ESP32 to suitable sensors.
+- Publish real sensor readings.
+- Compare physical readings with synthetic assumptions.
+- Evaluate communication performance.
+
+### Phase 4: Edge and Cloud Extensions
+
+- Introduce local edge processing.
+- Compare device, edge and cloud processing.
+- Explore remote storage and analytics.
+- Evaluate system performance under different network conditions.
+
+This phased approach allows EngineQ to develop without requiring physical hardware or cloud infrastructure for the initial prototype.
+
+---
+
+## 12. Technology Selection
+
+| Component | Technology | Purpose | Status |
+|---|---|---|---|
+| Microcontroller | ESP32 | Sensor acquisition and wireless communication | Planned |
+| Wireless connectivity | Wi-Fi | Device network communication | Planned |
+| Short-range connectivity | BLE | Low-power device communication | Optional |
+| Messaging protocol | MQTT | Device-to-application messaging | Planned |
+| MQTT broker | Mosquitto | Message distribution | Planned |
+| Data format | JSON | Structured sensor messages | Proposed |
+| Application language | Python | Data ingestion and processing | Current platform language |
+| API communication | HTTP / FastAPI | External application interfaces | Optional |
+| Edge processing | Python-based edge application | Local data processing | Future extension |
+| Cloud processing | Cloud infrastructure | Remote storage and analytics | Future extension |
+
+---
+
+## 13. Limitations and Future Considerations
+
+- The current prototype does not include live sensor readings.
+- Simulated network behaviour must be validated against real communication conditions.
+- MQTT integration requires broker configuration and appropriate security.
+- Edge processing requires suitable hardware and resource evaluation.
+- Cloud processing introduces network and infrastructure dependencies.
+- Sensor calibration and measurement accuracy influence the quality of collected data.
+- Communication performance may vary depending on distance, interference and network conditions.
+- Real-time physical irrigation control requires independent safety validation.
+
+---
+
+## 14. Conclusion
+
+IoT communication and processing location are important factors in evaluating the performance of smart-irrigation systems.
+
+Device, edge and cloud architectures offer different trade-offs in latency, energy consumption, bandwidth, reliability and computational capability.
+
+MQTT is a suitable candidate for future device communication because of its lightweight publish/subscribe architecture.
+
+The current EngineQ prototype focuses on synthetic simulation and local data exchange. MQTT, Mosquitto, ESP32 and physical sensor integration are planned extensions.
+
+A phased development approach will allow the platform to progress from software simulation to physical IoT experimentation while maintaining a consistent modular architecture.

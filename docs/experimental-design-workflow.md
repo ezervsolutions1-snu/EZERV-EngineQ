@@ -245,15 +245,15 @@ It can be used to investigate:
 
 ANOVA results must be interpreted with the design structure and model assumptions in mind. Residual behaviour, independence, variance consistency and the source of experimental error must be considered.
 
-### 5.4 Regression analysis
+### 5.4 Regression Analysis
 
-Regression models describe the relationship between the input factors and a response.
+Regression models describe the relationship between the input factors and a response variable.
 
-A simple two-level factorial model can include main effects and selected interaction terms:
+A two-level factorial experiment can be represented using a regression model containing main effects and selected interaction terms:
 
 \[
-Y=\beta_0+\sum_i\beta_iX_i+
-\sum_{i<j}\beta_{ij}X_iX_j+\epsilon
+Y = \beta_0 + \sum_i \beta_i X_i
++ \sum_{i<j} \beta_{ij}X_iX_j + \epsilon
 \]
 
 Where:
@@ -261,13 +261,13 @@ Where:
 - \(Y\) is the response being studied.
 - \(X_i\) represents an experimental factor.
 - \(\beta_0\) is the intercept.
-- \(\beta_i\) represents main-effect coefficients.
-- \(\beta_{ij}\) represents interaction coefficients.
+- \(\beta_i\) represents the main-effect coefficient of factor \(i\).
+- \(\beta_{ij}\) represents the interaction coefficient between factors \(i\) and \(j\).
 - \(\epsilon\) represents unexplained variation or model error.
 
-Separate models may be fitted for latency, decision quality, energy proxy and bandwidth.
+Separate regression models may be fitted for each response, including decision latency, decision quality, energy proxy and bandwidth.
 
-The final model should be selected based on the experiment design, response behaviour, diagnostic checks and intended use.
+The final model should be selected based on the experimental design, response behaviour, diagnostic checks and intended use.
 
 ## 6. Predictive Modelling
 

@@ -372,5 +372,4 @@ The ultimate objective is to develop a solution that is not only technically fea
 
 
 
-## Future scope : \
-//Which solution would be extendable to all agricultural lands, with simpler set up costs that can be deployed to any land type?
+

@@ -12,7 +12,7 @@ alerts and recommendations to farmers through a mobile application.
 The review is to agree on system boundaries, components, data flows,
 interfaces, technology choices, assumptions and implementation
 priorities. It is **not** a requirement to implement every sensor, AI
-model or mobile feature by this date.
+model or mobile feature.
 
 ## 2. Field-study basis and scope
 
@@ -99,11 +99,6 @@ calculated, simulated and model-predicted values.
                     trusted                                 for high-impact
                     references                              advice
 
-  Mobile            Approved alert    Push notification and Include in
-  notifications     records           alert history         architecture;
-                                                            implement a
-                                                            minimal path
-                                                            first
   ---------------------------------------------------------------------------
 
 ### 4.2 Features Deferred Beyond the Initial Implementation
@@ -321,7 +316,7 @@ reason; store an image reference and metadata.
 The following is a proposed initial stack, subject to team approval:
 
   -----------------------------------------------------------------------
-  Area                    Proposed option         Reason
+  Area                 |   Proposed option      |   Reason
   ----------------------- ----------------------- -----------------------
   Backend                 Python + FastAPI        API development and
                                                   Python ML ecosystem
@@ -356,9 +351,6 @@ The following is a proposed initial stack, subject to team approval:
                                                   and deployment
   -----------------------------------------------------------------------
 
-The review must identify confirmed choices, proposals and items still
-requiring tests. Do not add technologies merely to make the architecture
-look sophisticated.
 
 ## 11. Non-functional requirements
 
@@ -443,7 +435,7 @@ laboratory/test data and verified agronomic logic.
 ## 14. Open decisions
 
   -----------------------------------------------------------------------
-  Decision                Why it matters          Status
+  Decision              |  Why it matters        |  Status
   ----------------------- ----------------------- -----------------------
   First crop and pilot    Determines              Open
   farm                    crop-specific rules and 
@@ -480,7 +472,7 @@ laboratory/test data and verified agronomic logic.
   Data ownership and      Important for farmer    Open
   retention               trust and privacy       
   -----------------------------------------------------------------------
-
+  
 ## 15. Reference and originality policy
 
 Use TNAU and other agricultural institutions as references for agronomic

@@ -1,15 +1,10 @@
-# EngineQ --- Unified Agri Alert System
+# EngineQ : Unified Agri Alert System
 
-## Architecture Design Requirements and 2 January Review Deliverables
-
-**Project:** EZERV EngineQ\
-**Review date:** 2 January 2027\
-**Status:** Proposed architecture; team approval required.
+## Architecture Design Requirements 
 
 ## 1. Purpose
 
-This document defines the architecture work required for the 2 January
-design review. The proposed Unified Agri Alert System brings together
+The proposed Unified Agri Alert System brings together
 information from farm sensors, weather sources, farmer inputs and image
 analysis; interprets that information; and delivers understandable
 alerts and recommendations to farmers through a mobile application.
@@ -43,11 +38,6 @@ equipment monitoring as high--moderate; soil nutrient identification as
 moderate; plant disease identification as moderate--high; and weed
 identification as low feasibility.
 
-**Scope clarification:** Fuel-level monitoring is part of the current
-Unified Agri Alert concept, but the field-study document does not record
-a specific fuel-level requirement or observation. Treat it as a proposed
-extension until the team validates the need, target equipment and
-sensing method with farmers.
 
 ## 3. System objectives
 
@@ -116,7 +106,7 @@ calculated, simulated and model-predicted values.
                                                             first
   ---------------------------------------------------------------------------
 
-### 4.2 Explicitly out of scope for the first demonstrator
+### 4.2 Features Deferred Beyond the Initial Implementation
 
 Unless separately approved, the first demonstrator will not: -
 Automatically switch the farm pump or other machinery. - Diagnose every
@@ -132,7 +122,7 @@ expert or the farmer's judgement.
 
 The architecture shall show five logical layers.
 
-### Layer 1 --- Data sources
+### Layer 1 - Data sources
 
 -   Weather API / weather station / trusted weather advisory source.
 -   Soil sensors and/or laboratory soil-test results.
@@ -140,7 +130,7 @@ The architecture shall show five logical layers.
 -   Farmer-uploaded crop and weed photographs.
 -   Farmer-entered observations and farm/crop details.
 
-### Layer 2 --- Data acquisition
+### Layer 2 - Data acquisition
 
 -   REST/HTTP connector for external APIs.
 -   MQTT consumer or IoT gateway for sensor telemetry.
@@ -150,7 +140,7 @@ The architecture shall show five logical layers.
 The design shall state how source identity, farm/plot identity, device
 identity, timestamp and units are attached to incoming records.
 
-### Layer 3 --- Unified data platform
+### Layer 3 - Unified data platform
 
 -   Input validation and data-quality checks.
 -   Unit and format normalization.
@@ -158,7 +148,7 @@ identity, timestamp and units are attached to incoming records.
 -   Database/storage.
 -   Historical readings and alert history.
 
-### Layer 4 --- Agricultural intelligence
+### Layer 4 - Agricultural intelligence
 
 -   Weather risk analysis.
 -   Soil-condition analysis.
@@ -171,7 +161,7 @@ identity, timestamp and units are attached to incoming records.
 Each module shall return a result to the common alert pipeline. Modules
 shall not independently send push notifications.
 
-### Layer 5 --- Alert delivery
+### Layer 5 - Alert delivery
 
 -   Standard alert event creation.
 -   Severity/priority assignment.
@@ -243,8 +233,7 @@ shall not independently send push notifications.
                              user actions            
   --------------------------------------------------------------------------
 
-The team may change component names, but each responsibility must be
-assigned clearly.
+
 
 ## 7. Common data and alert contracts
 
@@ -438,40 +427,7 @@ For soil nutrient identification, distinguish moisture/pH/EC sensing
 from actual nutrient analysis. Nutrient recommendations require suitable
 laboratory/test data and verified agronomic logic.
 
-## 13. Acceptance criteria for the 2 January design review
-
-The review package is complete when the team can demonstrate:
-
--   [ ] Problem statement grounded in the Kurinjipadi field-study
-    findings.
--   [ ] Clear system boundary and list of users/external systems.
--   [ ] Agreed functional scope and explicit out-of-scope items.
--   [ ] High-level architecture diagram with five logical layers.
--   [ ] Low-level component diagram showing module responsibilities and
-    interfaces.
--   [ ] Sensor-to-alert data-flow diagram.
--   [ ] Image-to-alert data-flow diagram.
--   [ ] Alert lifecycle diagram.
--   [ ] Deployment view showing phone, backend, database, broker and
-    external services.
--   [ ] Standard observation schema.
--   [ ] Standard alert schema with one worked example.
--   [ ] Initial database ER diagram and entity descriptions.
--   [ ] Technology stack table with reasons and unresolved decisions.
--   [ ] Data-source/model reference register with links, access and
-    license status.
--   [ ] Non-functional requirements for reliability, security, data
-    quality, usability and extensibility.
--   [ ] Implementation phases and dependencies.
--   [ ] Risks, assumptions and open questions.
--   [ ] Clear distinction between first-demonstrator features and future
-    modules.
-
-**A diagram alone is not sufficient.** Each major component needs a
-short description of its input, processing responsibility, output and
-dependencies.
-
-## 14. Proposed review agenda
+## 13. Proposed review agenda
 
 1.  Confirm problem statement and field-study evidence.
 2.  Confirm meaning and boundary of Unified Agri Alert.
@@ -484,7 +440,7 @@ dependencies.
 9.  Confirm MVP priority and out-of-scope features.
 10. Assign owners and dates for unresolved decisions.
 
-## 15. Open decisions
+## 14. Open decisions
 
   -----------------------------------------------------------------------
   Decision                Why it matters          Status
@@ -525,7 +481,7 @@ dependencies.
   retention               trust and privacy       
   -----------------------------------------------------------------------
 
-## 16. Reference and originality policy
+## 15. Reference and originality policy
 
 Use TNAU and other agricultural institutions as references for agronomic
 information and advisories. Use Hugging Face model repositories as
@@ -533,17 +489,5 @@ candidates for evaluation, not automatic proof of suitability. Use
 `kathiresan265/smart-agri-system` as an architectural learning
 reference.
 
-The team must independently define its requirements, architecture,
-interfaces, implementation and documentation. Do not copy source code,
-diagrams, text or model assets without checking license and attribution
-requirements.
 
-## 17. Definition of done
 
-The 2 January deliverable is an internally reviewable architecture
-package explaining **what the system will do, how components interact,
-what data each component needs, what each produces, which decisions
-remain open and how the first demonstrator will be built**.
-
-It is not a claim that the complete platform has already been
-implemented or validated in the field.
